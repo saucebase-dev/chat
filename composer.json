@@ -1,0 +1,48 @@
+{
+    "name": "saucebase/chat",
+    "description": "AI chat SaaS: a Saucebase template built on the AI Chat module, with Free and Pro plans and its landing page.",
+    "type": "saucebase-template",
+    "license": "proprietary",
+    "version": "v1.0.0",
+    "require": {
+        "saucebase/core": "*",
+        "saucebase/ai-chat": "*",
+        "saucebase/auth": "*",
+        "saucebase/billing": "*",
+        "saucebase/themes": "*"
+    },
+    "authors": [
+        {
+            "name": "Saucebase",
+            "email": "hello@saucebase.dev"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Modules\\Chat\\Providers\\ChatServiceProvider"
+            ]
+        },
+        "saucebase": {
+            "frameworks": [
+                "vue"
+            ]
+        },
+        "branch-alias": {
+            "dev-dev": "1.x-dev"
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\Chat\\": "src/",
+            "Modules\\Chat\\Database\\Factories\\": "database/factories/",
+            "Modules\\Chat\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\Chat\\Tests\\": "tests/"
+        }
+    },
+    "minimum-stability": "stable"
+}

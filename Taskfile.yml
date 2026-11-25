@@ -1,0 +1,25 @@
+# https://taskfile.dev
+version: '3'
+
+tasks:
+    # ── Testing ───────────────────────────────────────────────────
+    test:php:
+        desc: Run PHPUnit tests for the Chat template
+        cmd: php artisan test --testsuite=Modules --filter='^Modules\\Chat\\Tests'
+
+    test:e2e:
+        desc: Run E2E tests for the Chat template
+        cmd: npx playwright test --project="@Chat*" {{.CLI_ARGS}}
+        interactive: true
+
+    # ── Database ──────────────────────────────────────────────────
+
+    db:seed:default:
+        desc: Seed the Chat template's demo
+        cmd: '{{.APP}} php artisan modules:seed --module=chat --state=default'
+
+    # ── Code Generation ────────────────────────────────────────────
+
+    types:generate:
+        desc: Generate TypeScript types from PHP DTOs and enums
+        cmd: '{{.APP}} php artisan module:generate-types chat'

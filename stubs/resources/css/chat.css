@@ -1,0 +1,209 @@
+/*
+ * The chat template's own tokens and motion, for its pages in Tailwind.
+ *
+ * State colours become utilities (text-done, bg-failed/10, fill-tool), next to the theme's. The
+ * landing page's motion is plain keyframes behind animate-* utilities; every use goes behind
+ * motion-safe:. Only opacity and transforms (transform, translate) move, so the browser's
+ * compositor runs them off the main thread. One exception: chat-deck steps its cards' z-index,
+ * which a static order cannot do (each card is in front, then behind, in turn); a step repaints
+ * once and never runs layout.
+ */
+
+:root {
+    /* a step that worked, one that failed, a tool at work */
+    --done: #1f7a4d;
+    --failed: #c2362b;
+    --tool: #2456d6;
+    /* the hero's stream: new words hot, cooling as they age */
+    --stream-hot: #4f9a12;
+    --stream-cool: #c2671c;
+}
+
+.dark {
+    --done: #4cc38a;
+    --failed: #f0806f;
+    --tool: #7ea1f7;
+    --stream-hot: #8fe04a;
+    --stream-cool: #e8913a;
+}
+
+/*
+ * An animation's start, set per element with [--delay:…] (a class the animate-* shorthand
+ * can't undo, as it would animation-delay). Not inherited, so a parent's never leaks into its
+ * children. Durations that vary take [--duration:…] the same way.
+ */
+@property --delay {
+    syntax: '<time>';
+    inherits: false;
+    initial-value: 0s;
+}
+
+@theme inline {
+    --color-done: var(--done);
+    --color-failed: var(--failed);
+    --color-tool: var(--tool);
+    --color-stream-hot: var(--stream-hot);
+    --color-stream-cool: var(--stream-cool);
+}
+
+/* inline: each animate-* class carries its value, so var(--delay) resolves on the element */
+@theme inline {
+    --ease-snappy: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    /* in: rows, bubbles and the hero's words; each element sets its --delay (often from --i) */
+    --animate-chat-rise: chat-rise 0.4s var(--ease-snappy) var(--delay) both;
+    /* a bar growing from its start */
+    --animate-chat-grow: chat-grow var(--duration, 0.6s) var(--ease-snappy) var(--delay) both;
+    /* a list drawn twice over, drifting up by one copy (--feed-gap: the list's row gap) */
+    --animate-chat-feed: chat-feed var(--duration, 30s) linear var(--delay) infinite;
+    /* a line drawn twice over, sliding left by one copy */
+    --animate-chat-slide: chat-slide var(--duration, 14s) linear infinite;
+    /*
+     * a stack of four cards: every 4 s the front one drops away, the rest move up a place and a
+     * card fades in at the back
+     * (each card's --delay sets its place at the start)
+     */
+    --animate-chat-deck: chat-deck 16s var(--ease-snappy) var(--delay) infinite both;
+    /* two states taking turns (the second runs half a cycle behind) */
+    --animate-chat-swap: chat-swap 8s ease var(--delay) infinite both;
+    /* a reply written word by word, held, then cleared for the next (each word sets --delay) */
+    --animate-chat-type: chat-type 8s var(--ease-snappy) var(--delay) infinite both;
+    --animate-chat-blink: chat-blink 0.5s ease-in-out infinite alternate;
+    /* the bar fading in, as a flat bar or an island (two names, so a switch replays it) */
+    --animate-chat-show: chat-show 0.25s ease-out;
+    --animate-chat-show-again: chat-show-again 0.25s ease-out;
+
+    @keyframes chat-rise {
+        from {
+            opacity: 0;
+            translate: 0 6px;
+        }
+    }
+    @keyframes chat-grow {
+        from {
+            transform: scaleX(0);
+        }
+    }
+    @keyframes chat-feed {
+        to {
+            transform: translateY(calc(-50% - var(--feed-gap, 0px) / 2));
+        }
+    }
+    @keyframes chat-slide {
+        to {
+            transform: translateX(-50%);
+        }
+    }
+    /*
+     * front; then it drops toward the reader and fades, on top of the rest; then, unseen, it
+     * goes round to the back and fades in there (third), moves up to second, and to the front
+     */
+    @keyframes chat-deck {
+        0%,
+        20% {
+            transform: none;
+            opacity: 1;
+            z-index: 4;
+        }
+        25% {
+            transform: translateY(18px) scale(1.04);
+            opacity: 0;
+            z-index: 5;
+        }
+        25.1%,
+        45% {
+            transform: translateY(-30px) scale(0.85);
+            opacity: 0;
+            z-index: 0;
+        }
+        50%,
+        70% {
+            transform: translateY(-20px) scale(0.9);
+            opacity: 1;
+            z-index: 1;
+        }
+        75%,
+        95% {
+            transform: translateY(-10px) scale(0.95);
+            opacity: 1;
+            z-index: 2;
+        }
+        100% {
+            transform: none;
+            opacity: 1;
+            z-index: 4;
+        }
+    }
+    @keyframes chat-swap {
+        0%,
+        44% {
+            opacity: 1;
+        }
+        50%,
+        94% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+    @keyframes chat-type {
+        0% {
+            opacity: 0;
+            translate: 0 4px;
+        }
+        4%,
+        88% {
+            opacity: 1;
+            translate: 0 0;
+        }
+        94%,
+        100% {
+            opacity: 0;
+        }
+    }
+    @keyframes chat-blink {
+        from {
+            opacity: 0.1;
+            transform: scale(0.6);
+        }
+        to {
+            opacity: 0.35;
+            transform: scale(1);
+        }
+    }
+    @keyframes chat-show {
+        from {
+            opacity: 0;
+        }
+    }
+    @keyframes chat-show-again {
+        from {
+            opacity: 0;
+        }
+    }
+    @keyframes chat-drift {
+        to {
+            translate: 0 -18%;
+        }
+    }
+}
+
+/* The page's column: 1280 wide, 24px from the edge on a phone and 80px from a tablet up. */
+@utility chat-wrap {
+    width: min(100% - 48px, 1280px);
+    margin-inline: auto;
+
+    @variant md {
+        width: min(100% - 160px, 1280px);
+    }
+}
+
+/* The hero's plane drifts up slower than the page, where the browser ties animation to scroll. */
+@utility chat-drift {
+    @supports (animation-timeline: scroll()) {
+        animation: chat-drift linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100vh;
+    }
+}
