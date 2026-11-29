@@ -31,21 +31,6 @@ Navigation::add(
     }
 );
 
-Navigation::add(
-    'Documentation',
-    'https://saucebase-dev.github.io/docs/',
-    function (Section $section) {
-        $section->attributes([
-            'group' => 'secondary',
-            'slug' => 'documentation',
-            'icon' => 'documentation',
-            'external' => true,
-            'newPage' => true,
-            'order' => 0,
-        ]);
-    }
-);
-
 Navigation::addWhen(
     fn () => Auth::user()?->can('access admin panel') ?? false,
     'Admin',
