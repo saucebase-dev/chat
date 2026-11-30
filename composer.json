@@ -3,7 +3,7 @@
   "description": "AI chat SaaS: a Saucebase template built on the AI Chat module, with Free and Pro plans and its landing page.",
   "type": "saucebase-template",
   "license": "proprietary",
-  "version": "v0.1.0",
+  "version": "v0.1.1",
   "require": {
     "saucebase/core": "*",
     "saucebase/ai-chat": "*",
