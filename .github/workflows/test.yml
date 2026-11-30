@@ -14,4 +14,9 @@ jobs:
         uses: saucebase-dev/core/.github/workflows/test-module.yml@main
         with:
             module: chat
-            # dependencies: saucebase/auth  # add space-separated packages if needed
+            # Every module the template requires, in the order their patches apply.
+            dependencies: saucebase/auth saucebase/billing saucebase/themes
+            private_dependencies: saucebase/ai-chat
+        secrets:
+            APP_ID: ${{ secrets.APP_ID }}
+            APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}

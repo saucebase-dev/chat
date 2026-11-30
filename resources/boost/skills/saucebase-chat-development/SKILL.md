@@ -14,6 +14,7 @@ Paths are relative to `modules/chat/` unless they say otherwise. Commands run fr
 
 - The landing page quotes the plans (`stubs/resources/js/vue/components/landing/content.ts`): change the seeder and the copy together.
 - The template adds no routes of its own: `/chat` belongs to ai-chat.
+- `ChatServiceProvider` sets `ai-chat.sessions` to `sidebar`: the chat list is the app sidebar (no "Chat" item, no second panel). ai-chat's default (`page`) is for apps where the chat is one feature among others.
 
 ## Testing
 
