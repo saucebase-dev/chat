@@ -12,7 +12,8 @@ Paths are relative to `modules/chat/` unless they say otherwise. Commands run fr
 
 ## Rules
 
-- The landing page quotes the plans (`stubs/resources/js/vue/components/landing/content.ts`): change the seeder and the copy together.
+- The landing page quotes the plans (`stubs/resources/js/{vue,react}/components/landing/content.ts`, one copy per stack): change the seeder and both copies together.
+- Vue and React stubs mirror each other (same test ids, words and classes). `Header` and `Footer` stay default exports on React: core's `SiteLayout` imports them that way.
 - The template adds no routes of its own: `/chat` belongs to ai-chat.
 - `ChatServiceProvider` sets `ai-chat.sessions` to `sidebar`: the chat list is the app sidebar (no "Chat" item, no second panel). ai-chat's default (`page`) is for apps where the chat is one feature among others.
 
