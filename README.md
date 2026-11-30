@@ -16,7 +16,7 @@ A Saucebase template: an AI chat product with free and paid plans. The chat itse
 | Free | €0 | 50 | 5 |
 | Pro | €12 a month, or €120 a year | 2,000 | 100 |
 
-The landing page quotes these plans: change `database/seeders/DatabaseSeeder.php` and `stubs/resources/js/vue/components/landing/content.ts` together.
+The landing page quotes these plans: change `database/seeders/DatabaseSeeder.php` and both copies of `stubs/resources/js/{vue,react}/components/landing/content.ts` together.
 
 ## Install
 
