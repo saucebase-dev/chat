@@ -15,8 +15,4 @@ jobs:
         with:
             module: chat
             # Every module the template requires, in the order their patches apply.
-            dependencies: saucebase/auth saucebase/billing saucebase/themes
-            private_dependencies: saucebase/ai-chat
-        secrets:
-            APP_ID: ${{ secrets.APP_ID }}
-            APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
+            dependencies: saucebase/auth saucebase/billing saucebase/themes saucebase/ai-chat
