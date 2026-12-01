@@ -20,8 +20,6 @@ The landing page quotes these plans: change `database/seeders/DatabaseSeeder.php
 
 ## Install
 
-The template is private: the installer needs access to the Saucebase package registry. [AI Chat](https://github.com/saucebase-dev/ai-chat) itself is open source. <!-- TODO: how to get access, as for tenancy -->
-
 ```bash
 saucebase new my-chat --template=saucebase/chat
 ```
@@ -47,3 +45,7 @@ php artisan saucebase:template-capture --check          # the stubs match the ap
 ```
 
 See [Templates](https://saucebase-dev.github.io/docs/fundamentals/templates).
+
+## License
+
+MIT. See [LICENSE](LICENSE).

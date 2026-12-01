@@ -2,7 +2,7 @@
   "name": "saucebase/chat",
   "description": "Saucebase template for an AI chat product: the AI Chat module with Free and Pro plans, a landing page and its own look. Installs ai-chat, auth, billing and themes.",
   "type": "saucebase-template",
-  "license": "proprietary",
+  "license": "MIT",
   "version": "v0.2.0",
   "require": {
     "saucebase/core": "*",
