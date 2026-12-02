@@ -25,11 +25,11 @@
   "license": "MIT",
   "version": "v0.2.2",
   "require": {
-    "saucebase/core": "*",
-    "saucebase/ai-chat": "*",
-    "saucebase/auth": "*",
-    "saucebase/billing": "*",
-    "saucebase/themes": "*"
+    "saucebase/core": "^3.3",
+    "saucebase/ai-chat": "^1.0",
+    "saucebase/auth": "^3.0",
+    "saucebase/billing": "^3.0",
+    "saucebase/themes": "^3.0"
   },
   "authors": [
     {
