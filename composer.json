@@ -23,7 +23,7 @@
   "homepage": "https://packagist.org/packages/saucebase/chat",
   "type": "saucebase-template",
   "license": "MIT",
-  "version": "v0.2.2",
+  "version": "v0.3.0",
   "require": {
     "saucebase/core": "^3.3",
     "saucebase/ai-chat": "^1.0",
