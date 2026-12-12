@@ -1,5 +1,8 @@
 # AI Chat
 
+> [!TIP]
+> **Full documentation:** [docs.saucebase.dev/templates/chat](https://docs.saucebase.dev/templates/chat/)
+
 A Saucebase template: an AI chat product with free and paid plans. The chat itself is the [AI Chat](https://github.com/saucebase-dev/ai-chat) module; this template adds the plans, the landing page and the look. It installs `saucebase/ai-chat` with auth, billing and themes.
 
 ## What you get
@@ -24,7 +27,7 @@ The landing page quotes these plans: change `database/seeders/DatabaseSeeder.php
 saucebase new my-chat --template=saucebase/chat
 ```
 
-Then set an AI provider key in the admin (**Settings → AI chat**) or in `.env`. Until then, `AI_CHAT_TEST_MODE=true` answers with canned demos, so the app can be tried without a key. Run a queue worker for conversation titles.
+Then register, make yourself an admin with `php artisan auth:make-admin you@example.com`, and set an AI provider key in the admin (**Settings → AI chat**) or in `.env`. Until then, `AI_CHAT_TEST_MODE=true` answers with canned demos, so the app can be tried without a key. Run a queue worker for conversation titles. To sell Pro, connect Stripe as the [Billing](https://docs.saucebase.dev/modules/billing/) docs say and run `php artisan billing:push-catalog`; until then its button says *Not available*.
 
 ## Develop
 
@@ -33,8 +36,8 @@ This app builds the template:
 - `ChatServiceProvider` sets `ai-chat.sessions` to `sidebar`, so the chats live in the app sidebar.
 - The app files it replaces are in `modules/chat/stubs`:
   - `routes/web.php`: the dashboard goes to the chat;
-  - `routes/navigation.php`: no starter-kit links;
-  - the landing page (`resources/js/vue/pages/Index.vue` and `components/landing/`);
+  - `routes/navigation.php`: no **Welcome** or **Documentation** item (it keeps **Star us on Github** and **Admin**);
+  - the landing page (`resources/js/{vue,react}/pages/Index` and `components/landing/`);
   - the header, footer, theme, logo and icons.
 
 ```bash
