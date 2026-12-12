@@ -44,7 +44,7 @@ php artisan saucebase:template-capture                  # after editing a replac
 php artisan saucebase:template-capture --check          # the stubs match the app
 ```
 
-See [Templates](https://saucebase-dev.github.io/docs/fundamentals/templates).
+See [Templates](https://docs.saucebase.dev/core/templates).
 
 ## License
 
