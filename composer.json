@@ -20,7 +20,7 @@
     "reactjs",
     "filament"
   ],
-  "homepage": "https://packagist.org/packages/saucebase/chat",
+  "homepage": "https://docs.saucebase.dev/templates/chat/",
   "type": "saucebase-template",
   "license": "MIT",
   "version": "v0.3.0",
