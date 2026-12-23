@@ -8,6 +8,7 @@ Paths are relative to `modules/chat/` unless they say otherwise. Commands run fr
 |-------|-------|
 | Plans | `database/seeders/DatabaseSeeder.php` (Free and Pro, with `ai_chat_messages` / `ai_chat_images` limits) |
 | Demo | `database/seeders/DefaultChatDatabaseSeeder.php` |
+| Site name | `stubs/database/settings/` (a settings migration: "AI Chat" once, at install, if the app still has the folder name; never name the site in a seeder, which reruns) |
 | Replaced app files | `stubs/` (written by `saucebase:template-capture`): landing page, header, footer, theme, logo, `routes/web.php` (dashboard redirects to the chat), `routes/navigation.php` |
 
 ## Rules
